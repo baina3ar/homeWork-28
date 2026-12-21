@@ -2,7 +2,12 @@ package task2;
 
 import java.util.ArrayList;
 
+
 public class Main {
+    @FunctionalInterface
+    public interface Action {
+        String perform();
+    }
 
     public static void main(String[] args) {
         // исправьте код так, что бы на экран выводилось что-то вроде.
@@ -13,9 +18,11 @@ public class Main {
         
         // каждый кот должен уметь выполнять что-то своё
         var cats = new ArrayList<ActiveCat>();
-        cats.add(new ActiveCat(???));
-        cats.add(new ActiveCat(???));
-        cats.add(new ActiveCat(???));
+        cats.add(new ActiveCat(ActiveCat::jump));
+        cats.add(new ActiveCat(ActiveCat::sleep));
+        cats.add(new ActiveCat(ActiveCat::eat));
+        cats.add(new ActiveCat(ActiveCat::run));
+        cats.add(new ActiveCat(ActiveCat::hunt));
         // добавьте ещё два-три кота, с совершенно другими действиями
 
         cats.forEach(ActiveCat::doAction);

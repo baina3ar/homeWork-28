@@ -58,10 +58,16 @@ final class Cat {
         SPHINX, BRITAIN, SCOTTISH, VULGARIS, ORIENTAL
     }
 
-    /*********/
-
-    // Ваш код может находится здесь
-    // остальную часть этого файла вы менять не можете
-
-    /*********/
+    public static int byBreed(Cat c1, Cat c2) {
+        return c1.getBreed().name().compareTo(c2.getBreed().name());
+    }
+    public static int byName(Cat c1, Cat c2) {
+        return c1.getName().compareTo(c2.getName());
+    }
+    public static int byAge(Cat c1, Cat c2) {
+        return Integer.compare(c1.getAge(), c2.getAge());
+    }
+    public static boolean IsColorGrey(Cat cat) {
+        return cat.getColor() == Color.GRAY;
+    }
 }

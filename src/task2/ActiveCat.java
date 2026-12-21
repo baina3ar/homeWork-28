@@ -1,8 +1,10 @@
 package task2;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import task2.Main.Action;
 
 // код можно менять только в особо отмеченных местах этого файла.
 // то есть там, где написаны три знака вопроса "???"
@@ -16,9 +18,9 @@ public final class ActiveCat {
             "Millie", "Daisy", "Jasper", "Misty", "Minka");
     private final String name;
 
-    private ??? action;
+    private Action action;
 
-    public ActiveCat(??? action) {
+    public ActiveCat(Action action) {
         name = names.get(r.nextInt(names.size()));
         this.action = action;
     }
@@ -45,5 +47,9 @@ public final class ActiveCat {
     public static String eat() {
         return "Я кушаю!";
     }
+
+    public static String run() { return "Я бегаю!"; }
+
+    public static String hunt() { return "Я охочусь"; }
     /*****/
 }
